@@ -1,5 +1,5 @@
-#include "gameconfig.h"
-#include "../utils/platform.h"
+#include <cs2_sdk/gameconfig.h>
+#include <cs2_sdk/platform.h>
 #include <cstdio>
 #include <filesystem>
 #include <fstream>
@@ -62,6 +62,23 @@ bool LoadGamedata(const char* path, nlohmann::json& out, char* error, size_t max
     }
     return true;
 }
+
+std::optional<ServerGamedata> LoadServerGamedata(char* error, size_t maxlen)
+{
+    auto path = ComputePath();
+    nlohmann::json data;
+    if (!LoadGamedata(path.c_str(), data, error, maxlen)) return std::nullopt;
+
+    modules::Initialize();
+    const auto* server = modules::server;
+    if (!server || !server->Code())
+    {
+        SetError(error, maxlen, "server module unavailable: %s", server ? server->Path() : modules::kServerModuleName);
+        return std::nullopt;
+    }
+    return ServerGamedata{ std::move(path), std::move(data), server->Code() };
+}
+
 const char* PlatformName()
 {
 #ifdef _WIN32

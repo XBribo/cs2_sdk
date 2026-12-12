@@ -1,7 +1,9 @@
 #pragma once
 #include "memory_module.h"
 #include <nlohmann/json.hpp>
+#include <optional>
 #include <span>
+#include <string>
 namespace cs2_sdk::gameconfig {
 struct OffsetBinding
 {
@@ -14,6 +16,17 @@ std::string ComputePath();
 // Requires a JSON object; failure leaves out unchanged.
 bool LoadGamedata(const char* path, nlohmann::json& out);
 bool LoadGamedata(const char* path, nlohmann::json& out, char* error, size_t maxlen);
+
+struct ServerGamedata
+{
+    std::string path;
+    nlohmann::json data;
+    const modules::ModuleInfo& serverCode;
+};
+
+// The borrowed code view is valid until modules::Shutdown().
+std::optional<ServerGamedata> LoadServerGamedata(char* error, size_t maxlen);
+
 // Missing or non-string signatures return an empty string.
 std::string FindPlatformSig(const nlohmann::json& gamedata, const std::string& name);
 // Returns fallback for missing, non-integer or out-of-range offsets.

@@ -1,4 +1,4 @@
-#include "platform.h"
+#include <cs2_sdk/platform.h>
 
 #ifdef _WIN32
 #include <Windows.h>

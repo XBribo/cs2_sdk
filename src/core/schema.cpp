@@ -1,5 +1,5 @@
-#include "schema.h"
-#include "memory_module.h"
+#include <cs2_sdk/schema.h>
+#include <cs2_sdk/memory_module.h>
 
 #include <schemasystem/schemasystem.h>
 

@@ -1,4 +1,4 @@
-#include "memory.h"
+#include <cs2_sdk/memory.h>
 #include <cstdio>
 
 #ifdef _WIN32

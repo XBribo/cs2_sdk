@@ -4,7 +4,7 @@
 #endif
 #endif
 
-#include "memory_module.h"
+#include <cs2_sdk/memory_module.h>
 #include <khook.hpp>
 
 #include <cstdint>

@@ -5,7 +5,7 @@ if(NOT CMAKE_SIZEOF_VOID_P EQUAL 8)
 endif()
 
 # Applies the same ABI and visibility rules to SDK and plugin translation units.
-function(cs2_sdk_configure_target target)
+function(_cs2_sdk_configure_target target)
     target_compile_features(${target} PUBLIC cxx_std_20)
     set_target_properties(${target} PROPERTIES
         CXX_EXTENSIONS OFF

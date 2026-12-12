@@ -1,5 +1,5 @@
-#include "rtti.h"
-#include "memory.h"
+#include <cs2_sdk/rtti.h>
+#include <cs2_sdk/memory.h>
 
 #include <algorithm>
 #include <cstdio>

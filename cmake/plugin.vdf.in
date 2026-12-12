@@ -1,0 +1,5 @@
+"Metamod Plugin"
+{
+    "alias" "@target@"
+    "file"  "addons/@target@/bin/@platform@/@target@"
+}

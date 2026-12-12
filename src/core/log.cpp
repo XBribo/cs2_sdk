@@ -1,4 +1,4 @@
-#include "log.h"
+#include <cs2_sdk/log.h>
 
 #include <cstdarg>
 #include <cstdio>

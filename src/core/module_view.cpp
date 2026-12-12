@@ -1,5 +1,5 @@
-#include "memory_module.h"
-#include "../utils/memory.h"
+#include <cs2_sdk/memory_module.h>
+#include <cs2_sdk/memory.h>
 
 #include <cstring>
 
