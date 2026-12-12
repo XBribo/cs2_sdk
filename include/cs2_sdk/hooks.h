@@ -85,4 +85,41 @@ template <typename RETURN, typename... ARGS> class NativeHook
     RETURN CallOriginal(ARGS... args) { return m_hook->CallOriginal(args...); }
 };
 
+// Keep preparation separate from registration when callbacks depend on one another.
+template <typename Function> class StagedHook;
+
+template <typename R, typename... Args> class StagedHook<R (*)(Args...)>
+{
+    using Hook = NativeHook<R, Args...>;
+    using Function = R (*)(Args...);
+    void* m_target = nullptr;
+    typename Hook::Callback m_callback = nullptr;
+    Hook m_hook;
+
+  public:
+    bool Prepare(void* target, typename Hook::Callback callback)
+    {
+        if (m_target || !target || !callback) return false;
+        m_target = target;
+        m_callback = callback;
+        return true;
+    }
+
+    bool Enable() { return m_hook.Install(m_target, m_callback); }
+    bool Active() const { return m_hook.Active(); }
+
+    // Continue the callback chain, not the raw original function.
+    KHook::Return<R> Continue(Args... args) const
+    {
+        return KHook::Recall(reinterpret_cast<Function>(m_target), KHook::Return<R>{ KHook::Action::Ignore }, std::forward<Args>(args)...);
+    }
+
+    void Remove()
+    {
+        m_hook.Remove();
+        m_target = nullptr;
+        m_callback = nullptr;
+    }
+};
+
 } // namespace cs2_sdk::hooks
